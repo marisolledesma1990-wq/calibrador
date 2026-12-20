@@ -7,10 +7,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Descomprimir proyecto
+      - name: Descomprimir el ZIP mas nuevo
         run: |
+          ZIP=$(ls ./*.zip | sort -V | tail -n 1)
+          echo "Usando $ZIP"
           mkdir proj
-          unzip -q ./*.zip -d proj
+          unzip -q "$ZIP" -d proj
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
